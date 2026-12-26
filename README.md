@@ -84,14 +84,14 @@ Requires only **Python 3.11+** and **Node.js 18+**. Runs completely offline with
 ```powershell
 cd backend
 python -m pip install -r requirements.txt
-python -m app.fixtures.seed_mock_dee
+python -m app.fixtures.seed_mock_devlake
 python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 *Backend is live at `http://localhost:8000`. Swagger API docs at `http://localhost:8000/docs`.*
 
 #### Step 2: Start Frontend (Terminal 2)
 ```powershell
-cd frontendvlak
+cd frontend
 npm.cmd install
 npm.cmd run dev
 ```

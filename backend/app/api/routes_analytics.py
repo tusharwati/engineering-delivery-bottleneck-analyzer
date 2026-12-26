@@ -1,4 +1,5 @@
 from typing import Any, Dict, List, Optional
+from datetime import datetime
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 from app.analytics.analyzer_service import BottleneckAnalyzerService
@@ -78,12 +79,22 @@ def get_backlog_trend(
 
 
 @router.get("/evaluation/compare", summary="Comparative Evaluation: Wall-Clock vs Business-Hours")
-def get_comparative_evaluation(db: Session = Depends(get_devlake_db)):
+def get_comparative_evaluation(
+    db: Session = Depends(get_devlake_db),
+    now: Optional[str] = Query(None, description="Reference datetime in ISO 8601 format (e.g. 2026-10-19T06:00:00Z)"),
+):
     """
     Provides a real-time side-by-side comparative evaluation of the naive wall-clock SLA
     versus the business-hours-aware SLA across current pull requests.
     """
-    bottlenecks = service.analyze_bottlenecks(db)
+    now_dt: Optional[datetime] = None
+    if now:
+        try:
+            now_dt = datetime.fromisoformat(now.replace("Z", "+00:00"))
+        except ValueError:
+            now_dt = None
+
+    bottlenecks = service.analyze_bottlenecks(db, now_dt=now_dt)
 
     total_evaluated = len(bottlenecks)
     sla_hours = service.config.REVIEW_SLA_HOURS

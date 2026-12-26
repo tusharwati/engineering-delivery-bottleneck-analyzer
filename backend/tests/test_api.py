@@ -55,7 +55,9 @@ def test_repositories_endpoint(test_client):
 
 def test_evaluation_compare_endpoint(test_client):
     """Tests side-by-side comparative evaluation endpoint."""
-    res = test_client.get("/api/evaluation/compare")
+    from app.fixtures.synthetic_data import NOW_ANCHOR
+    now_iso = NOW_ANCHOR.strftime("%Y-%m-%dT%H:%M:%SZ")
+    res = test_client.get(f"/api/evaluation/compare?now={now_iso}")
     assert res.status_code == 200
     data = res.json()
     assert "naive_wall_clock" in data

@@ -1,5 +1,6 @@
 import time
 from datetime import datetime, timezone
+from app.fixtures.synthetic_data import NOW_ANCHOR
 from app.analytics.analyzer_service import BottleneckAnalyzerService
 
 
@@ -13,7 +14,7 @@ def test_comparative_evaluation_execution(devlake_db_session):
     service = BottleneckAnalyzerService()
 
     start_timer = time.perf_counter()
-    bottlenecks = service.analyze_bottlenecks(devlake_db_session)
+    bottlenecks = service.analyze_bottlenecks(devlake_db_session, now_dt=NOW_ANCHOR)
     elapsed_ms = (time.perf_counter() - start_timer) * 1000.0
 
     assert len(bottlenecks) > 0
